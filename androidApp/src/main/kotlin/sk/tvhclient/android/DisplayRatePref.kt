@@ -78,6 +78,7 @@ object DisplayRatePref {
                 if (best != null) break
             }
             val mode = best ?: return
+            DisplayModeKeeper.playerMode(mode.modeId)   // the menu may keep this mode
             if (lp.preferredDisplayModeId != mode.modeId) {
                 lp.preferredDisplayModeId = mode.modeId
                 activity.window.attributes = lp

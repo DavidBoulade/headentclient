@@ -590,4 +590,7 @@
     <string name="mtv_hint_seek">&#9664;&#9654; Move in time &#183; OK Jump &#183; &#9650; Channels</string>
     <string name="mtv_hint_bar">&#9650; Channels</string>
     <string name="mtv_hint_bar_seek">&#9650; Time bar &#183; &#9664;&#9654; Rewind / forward</string>
+    <!-- Display rate kept in the menus -->
+    <string name="disp_keep_title">Keep this rate in the menus</string>
+    <string name="disp_keep_note">After a channel, the menus stay at the rate the player chose instead of going back to the system\'s, so the next channel needs no new HDMI resync (no black screen). The player opens and closes without an animation.</string>
 </resources>

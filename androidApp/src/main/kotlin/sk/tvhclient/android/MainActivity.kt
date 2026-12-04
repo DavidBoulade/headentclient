@@ -157,6 +157,12 @@ class MainActivity : ComponentActivity() {
         LastPlayback.prepareRestore(this, sk.tvhclient.shared.Tvh.store.active()?.id)
     }
 
+    override fun onStart() {
+        super.onStart()
+        // the menu keeps the display mode of the player (DisplayModeKeeper): no resync on returning
+        DisplayModeKeeper.applyToMenu(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Draw under the system bars (edge-to-edge), so that the app background fills the whole screen

@@ -825,6 +825,19 @@ internal fun PlaybackSettings(ctx: android.content.Context) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
             )
+            if (rate != DisplayRatePref.OFF) {
+                var keep by remember { mutableStateOf(DisplayModeKeeper.setting(ctx)) }
+                SettingsSwitchRow(
+                    label = stringResource(R.string.disp_keep_title),
+                    note = stringResource(R.string.disp_keep_note),
+                    checked = keep,
+                    onChange = { on ->
+                        keep = on
+                        DisplayModeKeeper.set(ctx, on)
+                        TabController.settingsDirty.value = true
+                    }
+                )
+            }
         } else {
             var afr by remember { mutableStateOf(AfrPref.get(ctx)) }
             SettingsSwitchRow(

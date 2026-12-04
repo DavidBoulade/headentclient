@@ -590,4 +590,7 @@
     <string name="mtv_hint_seek">&#9664;&#9654; Se déplacer dans le temps &#183; OK Sauter &#183; &#9650; Chaînes</string>
     <string name="mtv_hint_bar">&#9650; Chaînes</string>
     <string name="mtv_hint_bar_seek">&#9650; Barre de temps &#183; &#9664;&#9654; Reculer / avancer</string>
+    <!-- Display rate kept in the menus -->
+    <string name="disp_keep_title">Garder cette fréquence dans les menus</string>
+    <string name="disp_keep_note">Après une chaîne, les menus restent à la fréquence choisie par le lecteur au lieu de revenir à celle du système : la chaîne suivante ne demande pas de nouvelle synchronisation HDMI (pas d\'écran noir). Le lecteur s\'ouvre et se ferme sans animation.</string>
 </resources>

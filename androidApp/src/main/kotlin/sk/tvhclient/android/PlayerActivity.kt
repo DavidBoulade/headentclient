@@ -1432,6 +1432,8 @@ class PlayerActivity : ComponentActivity() {
         // M777 / M778: the chosen refresh rate for the player. M785: not for radio — there is no
         // picture to fit the display to, the switch would only black the screen out for a moment.
         if (intent.getStringExtra(EXTRA_KIND) != "radio") DisplayRatePref.apply(this)
+        if (intent.getStringExtra(EXTRA_KIND) != "radio") DisplayModeKeeper.applyToPlayer(this)
+        DisplayModeKeeper.noAnimationOnOpen(this)   // the display keeps its mode through the opening
         // The mini radio (M340) must not play alongside the full player
         RadioPlayerService.stop(this)
         // Close the previous player instance (e.g. one hanging in PiP with the old channel),
@@ -2490,6 +2492,11 @@ class PlayerActivity : ComponentActivity() {
             audioOnly = { live.playKind == "radio" })   // M785
     }
     private val streamLocks: StreamLocks by lazy { StreamLocks(this, "HeadentClient:stream") }
+
+    override fun finish() {
+        super.finish()
+        DisplayModeKeeper.noAnimationOnClose(this)   // the display keeps its mode through the closing
+    }
 
     override fun onDestroy() {
         PlayerLogCapture.stop(this)   // M730 / M736: a newer player instance keeps its capture

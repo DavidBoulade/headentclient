@@ -187,6 +187,7 @@ class AfrController(
             if (lp.preferredDisplayModeId == best.modeId) return
             lp.preferredDisplayModeId = best.modeId
             activity.window.attributes = lp
+            DisplayModeKeeper.playerMode(best.modeId)   // the menu may keep this mode
             // Pause after a mode change (M347, like Kodi): during the HDMI resync the TV
             // shows nothing and plays nothing — the pause prevents a lost start
             // and audio desync. Once it elapses playback resumes by itself.
@@ -233,6 +234,8 @@ class AfrController(
     /** Returns the preferred display mode to the system (when leaving the player). */
     fun clear() {
         cancelPendingResume()
+        // the menu keeps the player's mode: no reset while the player's window is still on screen
+        if (DisplayModeKeeper.enabled(activity)) return
         runCatching {
             val lp = activity.window.attributes
             if (lp.preferredDisplayModeId != 0) {
